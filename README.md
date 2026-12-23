@@ -2,7 +2,7 @@
 
 <img src="man/figures/logo.svg" align="right" width="150"/>
 
-$\texttt{torustest}$ is an $\texttt{R}$ package implementing the approaches introduced in [González-Delgado _et al._ (2023)](https://doi.org/10.1214/23-EJS2135) to perform two-sample goodness-of-fit tests for measures supported on the two-dimensional flat torus, based on Wasserstein distance. The analyses in the paper were carried out with version 0.1.0 of the package (git tag `v0.1.0`).
+$\texttt{torustest}$ is an $\texttt{R}$ package implementing the approaches introduced in [González-Delgado _et al._ (2023)](https://doi.org/10.1214/23-EJS2135) to perform two-sample goodness-of-fit tests for measures supported on the two-dimensional flat torus, based on Wasserstein distance. The analyses in the paper were carried out with version 1.0.0 of the package (git tag `v1.0.0`).
 
 ### Installing torustest
 

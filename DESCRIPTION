@@ -1,7 +1,7 @@
 Package: torustest
 Type: Package
 Title: Two-Sample Goodness-of-Fit Tests on the Flat Torus Based on Wasserstein Distance
-Version: 0.2.0
+Version: 1.1.0
 Authors@R: person("Javier", "González-Delgado", email = "javier.gonzalez-delgado@ensai.fr", role = c("aut", "cre"))
 Description: Practical approaches to perform two-sample goodness-of-fit tests for measures supported on
     the two-dimensional flat torus, based on Wasserstein distance. These techniques were introduced in
