@@ -1,14 +1,19 @@
 Package: torustest
 Type: Package
-Title: Two-sample goodness-of-fit tests on the two-dimensional flat torus based on Wasserstein distance.
-Version: 0.1.0
-Author: Javier González-Delgado
-Maintainer: Javier González-Delgado <javier.gonzalez-delgado@math.univ-toulouse.fr>
-Description: The goal of torustest is to provide some practical approaches to perform two-sample goodness-of-fit tests for measures supported on the two-dimensional flat torus based on Wasserstein distance. These techniques have been introduced in González-Delgado, J., González-Sanz, A., Cortés, J., & Neuvial, P. (2021). Two-sample goodness-of-fit tests on the flat torus based on Wasserstein distance and their relevance to structural biology. arXiv:2108.00165.
+Title: Two-Sample Goodness-of-Fit Tests on the Flat Torus Based on Wasserstein Distance
+Version: 1.1.0
+Authors@R: person("Javier", "González-Delgado", email = "javier.gonzalez-delgado@ensai.fr", role = c("aut", "cre"))
+Description: Practical approaches to perform two-sample goodness-of-fit tests for measures supported on
+    the two-dimensional flat torus, based on Wasserstein distance. These techniques were introduced in
+    González-Delgado, J., González-Sanz, A., Cortés, J. and Neuvial, P. (2023), "Two-sample goodness-of-fit
+    tests on the flat torus based on Wasserstein distance and their relevance to structural biology",
+    Electronic Journal of Statistics 17(1), 1547-1586 <doi:10.1214/23-EJS2135>.
+URL: https://github.com/gonzalez-delgado/torustest
+BugReports: https://github.com/gonzalez-delgado/torustest/issues
 Encoding: UTF-8
-Imports: BAMBI, circular, doParallel, FRACTION, ggplot2, pracma, proxy,
-        transport, uniformly
-RoxygenNote: 7.1.2
-NeedsCompilation: no
-Packaged: 2023-01-24 12:34:47 UTC; jgonzale
-License: MIT + file LICENSE
+Depends: R (>= 3.5.0)
+Imports: ggplot2 (>= 3.4.0), parallel, stats, transport
+Suggests: BAMBI, circular, testthat (>= 3.0.0)
+Config/testthat/edition: 3
+License: file LICENSE
+Config/roxygen2/version: 8.1.2

@@ -7,21 +7,34 @@
 stat.s1(x, y)
 }
 \arguments{
-\item{x}{numerical vector of sample in [0,1).}
+\item{x}{Numerical vector of a sample in [0,1). Values outside [0,1) are reduced modulo 1.}
 
-\item{y}{numerical vector of sample in [0,1).}
+\item{y}{Numerical vector of a sample in [0,1). Values outside [0,1) are reduced modulo 1.}
 }
 \value{
 The statistic realization of samples x, y.
 }
-\references{[1] Delon, J., Salomon, J., Sobolevskii, A.: Fast transport optimization for Monge costs on the circle. SIAM J. Appl. Math. 70(7), 2239–2258 (2010).
-[2] RAMDAS, A., GARCIA, N. and CUTURI, M. (2015). On Wasserstein Two Sample Testing and Related Families of Nonparametric Tests. Entropy 19.
-}
 \description{
-Computes Wasserstein statistic between two samples on S^1, parameterized as a periodic [0,1).
+Computes the Wasserstein statistic between two samples on S^1, parameterized as the periodic [0,1).
+}
+\details{
+The statistic is
+\deqn{\frac{nm}{n+m}\int_0^1 \left(F_m(G_n^{-1}(t)) - t - \alpha\right)^2 dt,}
+where \eqn{G_n^{-1}} is the empirical quantile function of x (generalized inverse of its empirical
+distribution function), \eqn{F_m} the empirical distribution function of y and
+\eqn{\alpha = \int_0^1 (F_m(G_n^{-1}(t)) - t) dt}. The integrand is piecewise polynomial, so the
+integral is computed exactly. The statistic only depends on the ranks of the pooled sample, which
+makes it distribution-free under the null hypothesis for continuous distributions.
 }
 \examples{
 set.seed(10)
 stat.s1(runif(50), runif(50))
-stat.s1(runif(50), as.numeric(circular::rvonmises(50, pi, 1)/(2*pi)))
+if(requireNamespace("circular", quietly = TRUE)){
+  stat.s1(runif(50), as.numeric(circular::rvonmises(50, pi, 1) / (2 * pi)))
+}
+
+}
+\references{
+[1] Delon, J., Salomon, J., Sobolevskii, A.: Fast transport optimization for Monge costs on the circle. SIAM J. Appl. Math. 70(7), 2239–2258 (2010).
+[2] Ramdas, A., Garcia, N. and Cuturi, M. (2017). On Wasserstein Two Sample Testing and Related Families of Nonparametric Tests. Entropy 19(2), 47.
 }
