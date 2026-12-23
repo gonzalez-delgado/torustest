@@ -7,9 +7,9 @@
 twosample.test.s1(x, y, sim_null = NULL, NR = 500, NC = 1, n = 30)
 }
 \arguments{
-\item{x}{numerical vector of sample in [0,1).}
+\item{x}{Numerical vector of a sample in [0,1).}
 
-\item{y}{numerical vector of sample in [0,1).}
+\item{y}{Numerical vector of a sample in [0,1).}
 
 \item{sim_null}{The simulated null distribution of the statistic. If NULL, the distribution is simulated with the given parameters (very time consuming).}
 
@@ -17,12 +17,12 @@ twosample.test.s1(x, y, sim_null = NULL, NR = 500, NC = 1, n = 30)
 
 \item{NC}{The number of cores if parallel simulation is required.}
 
-\item{n}{The sample sizes of the simulated samples is simulation is required.}
+\item{n}{The sample size of the simulated samples if simulation is required.}
 }
 \value{
 \itemize{
   \item stat - The test statistic.
-  \item pvalue - The test p-value.
+  \item pvalue - The Monte Carlo test p-value, \eqn{(1 + \#\{T^* \geq T\})/(N_R + 1)}.
 }
 }
 \description{
@@ -34,19 +34,20 @@ distribution-free Wasserstein statistic.
 n <- 50 # Sample size
 
 # Simulate the statistic null distribution
-NR <- 100
-sim_free_null <- sim.null.stat(500, NC = 2)
+sim_free_null <- sim.null.stat(500, NC = 2, n = n)
 
 x <- runif(n, 0, 1)
 y <- runif(n, 0, 1)
-twosample.test.s1(x, y, sim_free_null) 
+twosample.test.s1(x, y, sim_free_null)
 
-x <- as.numeric(circular::rvonmises(n, pi, 1)/(2*pi))
-y <- as.numeric(circular::rvonmises(n, pi, 0)/(2*pi))
-twosample.test.s1(x, y, sim_free_null) 
+if(requireNamespace("circular", quietly = TRUE)){
+  x <- as.numeric(circular::rvonmises(n, pi, 1) / (2 * pi))
+  y <- as.numeric(circular::rvonmises(n, pi, 0) / (2 * pi))
+  twosample.test.s1(x, y, sim_free_null)
+}
 
 }
 \references{
 [1] Delon, J., Salomon, J., Sobolevskii, A.: Fast transport optimization for Monge costs on the circle. SIAM J. Appl. Math. 70(7), 2239–2258 (2010).
-[2] RAMDAS, A., GARCIA, N. and CUTURI, M. (2015). On Wasserstein Two Sample Testing and Related Families of Nonparametric Tests. Entropy 19.
+[2] Ramdas, A., Garcia, N. and Cuturi, M. (2017). On Wasserstein Two Sample Testing and Related Families of Nonparametric Tests. Entropy 19(2), 47.
 }

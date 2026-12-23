@@ -4,23 +4,28 @@
 \alias{rgeodesic}
 \title{Closed geodesics sampling}
 \usage{
-rgeodesic(ng, p = 0.1)
+rgeodesic(ng, p = 0.1, max_draws = 1000 * ng)
 }
 \arguments{
 \item{ng}{The size of the geodesics sample.}
 
 \item{p}{The parameter p of the geometric distribution of B.}
+
+\item{max_draws}{The maximum number of draws allowed to find ng different geodesics.}
 }
 \value{
-A ng x 2 matrix containing the vectors corresponding to the sampled closed geodesics.
+An ng x 2 matrix containing the director vectors of the sampled closed geodesics.
 }
 \description{
 Samples a number of different closed geodesics on the torus. Each geodesic is represented by a vector of integers (B, A),
-where B follows a geometric distribution of parameter p and, for a given B=b, A is uniform in (0,1,...,b).
+where B - 1 follows a geometric distribution of parameter p and, for a given B=b, A is uniform in (0,1,...,b).
+The vector is then reduced by gcd(A, B) and mapped to one of four octants chosen uniformly at random.
 }
 \details{
-For big sample sizes, the value of p must be reduced in order to get a sample of different
-geodesics. This yields to less simple geodesics, with more revolutions over the torus.
+Vectors u and -u define the same geodesic, and are treated as duplicates. Duplicated
+geodesics are discarded one at a time until ng different geodesics are found. For big sample sizes,
+the value of p must be reduced in order to get a sample of different geodesics in a reasonable time.
+This yields less simple geodesics, with more revolutions over the torus.
 }
 \examples{
 
@@ -31,5 +36,5 @@ rgeodesic(100, p = 0.01)
 
 }
 \references{
-[1] Petroni, N. C.(2019). Taking rational numbers at random. arXiv:1908.06944v1.
+[1] Petroni, N. C. (2019). Taking rational numbers at random. arXiv:1908.06944v1.
 }

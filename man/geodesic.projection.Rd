@@ -7,21 +7,25 @@
 geodesic.projection(u, data_1, data_2, do_plots = FALSE, size_points = 1)
 }
 \arguments{
-\item{u}{A vector of two integers (a,b), with b non-zero.}
+\item{u}{A vector of two integers (a,b), not both zero. It is divided by gcd(a,b), so that u and k*u define the same geodesic.}
 
-\item{data_1}{n x 2 matrix containing n observations in the two-dimensional flat torus, parameterized as the periodic [0,1) x [0,1).}
+\item{data_1}{n x 2 matrix containing n observations in the two-dimensional flat torus, parameterized as the periodic [0,1) x [0,1).
+Coordinates outside [0,1) are reduced modulo 1.}
 
-\item{data_2}{m x 2 matrix containing m observations in the two-dimensional flat torus, parameterized as the periodic [0,1) x [0,1).}
+\item{data_2}{m x 2 matrix containing m observations in the two-dimensional flat torus, parameterized as the periodic [0,1) x [0,1).
+Coordinates outside [0,1) are reduced modulo 1.}
 
-\item{do_plots}{Whether to produce plots illustrating the steps of the algorithm for the given geodesic and samples.}
+\item{do_plots}{Whether to produce plots illustrating the steps of the algorithm for the given geodesic and samples.
+Plots are not produced when u is horizontal or vertical, where the projection is a marginal.}
 
 \item{size_points}{If do_plots is TRUE, the size of the points to plot (to choose according to n,m).}
 }
 \value{
 \itemize{
   \item plot_list - If do_plots is TRUE, a list with the corresponding plots.
-  \item circle_one - The projected sample data_1 parameterized on the circle (periodic [0,1)).
-  \item circle_two - The projected sample data_2 parameterized on the circle (periodic [0,1)).
+  \item circle_one - The projected sample data_1 parameterized on the circle (periodic [0,1)). Unless u is horizontal
+  or vertical, the projected points are grouped by the segment of the geodesic they fall on, and are not in the order of data_1.
+  \item circle_two - The projected sample data_2 parameterized on the circle (periodic [0,1)), ordered as circle_one.
   \item proj_data - A data frame containing the coordinates on [0,1]x[0,1] of both samples and the corresponding projections.
 
 }
@@ -33,8 +37,9 @@ vector u and containing the origin.
 }
 \examples{
 
-data_1 <- BAMBI::rvmcos(30) / (2 * pi)
-data_2 <- BAMBI::rvmcos(30) / (2 * pi)
+set.seed(10)
+data_1 <- matrix(runif(60), ncol = 2)
+data_2 <- matrix(rbeta(60, 2, 2), ncol = 2)
 pr <- geodesic.projection(u = c(-1, -2), data_1, data_2, do_plots = TRUE)
 pr$plot_list[[1]]
 pr$plot_list[[2]]

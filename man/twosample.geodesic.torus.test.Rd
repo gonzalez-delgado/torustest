@@ -13,28 +13,31 @@ twosample.geodesic.torus.test(
   sim_null = NULL,
   NR = 500,
   NC = 1,
-  n = 30
+  n = 30,
+  p_geodesic = 0.1
 )
 }
 \arguments{
 \item{sample_1}{n x 2 matrix containing n observations in the two-dimensional flat torus, parameterized as the periodic [0,1) x [0,1).}
 
-\item{sample_2}{n x 2 matrix containing n observations in the two-dimensional flat torus, parameterized as the periodic [0,1) x [0,1).}
+\item{sample_2}{m x 2 matrix containing m observations in the two-dimensional flat torus, parameterized as the periodic [0,1) x [0,1).}
 
 \item{n_geodesics}{The number of closed geodesics where samples must be projected.}
 
-\item{NC_geodesic}{The number of cores for computing parallelly the circular tests.}
+\item{NC_geodesic}{The number of cores for computing the circular tests in parallel.}
 
-\item{geodesic_list}{If NULL, geodesics are chosen randomly with the function rgeodesic.
-Else, a list of vectors containing the director vectors of the chosen geodesics.}
+\item{geodesic_list}{If NULL, geodesics are chosen randomly with the function \code{\link{rgeodesic}}.
+Else, a list of vectors (or a matrix with two columns) containing the director vectors of the chosen geodesics.}
 
-\item{sim_null}{The simulated null distribution of the circle test statistic. It NULL, the null distribution is simulated with the given parameters (very time consuming).}
+\item{sim_null}{The simulated null distribution of the circle test statistic. If NULL, the null distribution is simulated once with the given parameters (very time consuming).}
 
 \item{NR}{The number of replicas if simulation is required.}
 
 \item{NC}{The number of cores if parallel simulation for sim_null is required.}
 
-\item{n}{The sample sizes of the simulated samples is simulation is required.}
+\item{n}{The sample size of the simulated samples if simulation is required.}
+
+\item{p_geodesic}{The parameter p passed to \code{\link{rgeodesic}} when geodesics are chosen randomly.}
 }
 \value{
 The p-value for the two-sample test on the torus.
@@ -43,26 +46,30 @@ The p-value for the two-sample test on the torus.
 Performs a two-sample goodness-of-fit test for measures supported on the torus, by testing
 the equality of their projected distributions on ng closed geodesics and combining the results into a global p-value.
 }
+\details{
+The p-values of the circle tests on each geodesic are combined with the Bonferroni
+correction, \eqn{\min(1, N_g \min_i p_i)}, which is valid but conservative.
+}
 \examples{
 
 n <- 100 # Sample size
 
 # Simulate the null distribution of the circle test statistic
+sim_free_null <- sim.null.stat(500, NC = 2, n = n)
 
-sim_free_null <- sim.null.stat(500, NC = 2)
+if(requireNamespace("BAMBI", quietly = TRUE)){
+  # Bivariate von Mises distributions
+  samp_1 <- BAMBI::rvmcos(n) / (2 * pi)
+  samp_2 <- BAMBI::rvmcos(n) / (2 * pi)
 
-# Bivariate von Mises distributions
-samp_1 <- BAMBI::rvmcos(n) / (2 * pi) 
-samp_2 <- BAMBI::rvmcos(n) / (2 * pi)
+  # 4 geodesics are chosen randomly
+  twosample.geodesic.torus.test(samp_1, samp_2, n_geodesics = 4,
+  NC_geodesic = 2, sim_null = sim_free_null)
 
-#4 geodesics are chosen randomly
-twosample.geodesic.torus.test(samp_1, samp_2, n_geodesics = 3,
-NC_geodesic = 2, sim_null = sim_free_null) 
-
-#4 geodesics are chosen a priori
-glist <- list(c(1, 0), c(0, 1), c(1, 1), c(2, 3))
-twosample.geodesic.torus.test(samp_1, samp_2, geodesic_list = glist, 
-NC_geodesic = 2, sim_null = sim_free_null) 
-
+  # 4 geodesics are chosen a priori
+  glist <- list(c(1, 0), c(0, 1), c(1, 1), c(2, 3))
+  twosample.geodesic.torus.test(samp_1, samp_2, geodesic_list = glist,
+  NC_geodesic = 2, sim_null = sim_free_null)
+}
 
 }
